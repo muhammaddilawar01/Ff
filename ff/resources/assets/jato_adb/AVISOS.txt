@@ -1,0 +1,17 @@
+Este pacote inclui:
+- Código Jato ADB: Apache-2.0.
+- LibADB Android 3.1.1, Muntashir Al-Islam: usada sob Apache-2.0 (licença dupla disponível).
+  Dois arquivos modificados: AdbConnection.java e PairingConnectionCtx.java.
+  Alterações identificadas em comentários Jato; originais no arquivo de fontes.
+- SPAKE2 Android 2.2.1, Muntashir Al-Islam: LGPL-3.0. Fonte correspondente anexada.
+  Repositório e dependências de construção: https://github.com/MuntashirAkon/spake2-java/tree/2.2.1
+- Conscrypt Android 2.5.3: Apache-2.0, com código nativo de terceiros.
+  Fontes e avisos: https://github.com/google/conscrypt/tree/2.5.3
+- Bouncy Castle bcprov-jdk15to18 1.81: licença permissiva do projeto, anexada.
+  Fontes: https://github.com/bcgit/bc-java/tree/r1rv81
+
+A biblioteca local reúne bytecode e bibliotecas nativas para facilitar a instalação
+no Sketchware. A receita de reconstrução permite substituir as dependências e
+recompilar/religar o aplicativo, inclusive a biblioteca LGPL. Nenhuma restrição
+adicional é imposta à modificação ou à engenharia reversa para depurar modificações
+essa biblioteca. Ao redistribuir, preserve os avisos e direitos das licenças.

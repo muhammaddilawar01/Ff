@@ -1,0 +1,29 @@
+###### Class org.bouncycastle.pqc.legacy.crypto.gmss.GMSSKeyParameters (org.bouncycastle.pqc.legacy.crypto.gmss.GMSSKeyParameters)
+.class public Lorg/bouncycastle/pqc/legacy/crypto/gmss/GMSSKeyParameters;
+.super Lorg/bouncycastle/crypto/params/AsymmetricKeyParameter;
+
+
+# instance fields
+.field private params:Lorg/bouncycastle/pqc/legacy/crypto/gmss/GMSSParameters;
+
+
+# direct methods
+.method public constructor <init>(ZLorg/bouncycastle/pqc/legacy/crypto/gmss/GMSSParameters;)V
+    .registers 3
+
+    invoke-direct {p0, p1}, Lorg/bouncycastle/crypto/params/AsymmetricKeyParameter;-><init>(Z)V
+
+    iput-object p2, p0, Lorg/bouncycastle/pqc/legacy/crypto/gmss/GMSSKeyParameters;->params:Lorg/bouncycastle/pqc/legacy/crypto/gmss/GMSSParameters;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public getParameters()Lorg/bouncycastle/pqc/legacy/crypto/gmss/GMSSParameters;
+    .registers 1
+
+    iget-object p0, p0, Lorg/bouncycastle/pqc/legacy/crypto/gmss/GMSSKeyParameters;->params:Lorg/bouncycastle/pqc/legacy/crypto/gmss/GMSSParameters;
+
+    return-object p0
+.end method

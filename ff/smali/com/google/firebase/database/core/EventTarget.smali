@@ -1,0 +1,15 @@
+###### Class com.google.firebase.database.core.EventTarget (com.google.firebase.database.core.EventTarget)
+.class public interface abstract Lcom/google/firebase/database/core/EventTarget;
+.super Ljava/lang/Object;
+.source "EventTarget.java"
+
+
+# virtual methods
+.method public abstract postEvent(Ljava/lang/Runnable;)V
+.end method
+
+.method public abstract restart()V
+.end method
+
+.method public abstract shutdown()V
+.end method

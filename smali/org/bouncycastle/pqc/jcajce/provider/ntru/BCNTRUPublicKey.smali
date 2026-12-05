@@ -1,0 +1,234 @@
+###### Class org.bouncycastle.pqc.jcajce.provider.ntru.BCNTRUPublicKey (org.bouncycastle.pqc.jcajce.provider.ntru.BCNTRUPublicKey)
+.class public Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/security/PublicKey;
+.implements Lorg/bouncycastle/pqc/jcajce/interfaces/NTRUKey;
+
+
+# static fields
+.field private static final serialVersionUID:J = 0x1L
+
+
+# instance fields
+.field private transient params:Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;
+
+
+# direct methods
+.method public constructor <init>(Lorg/bouncycastle/asn1/x509/SubjectPublicKeyInfo;)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    invoke-direct {p0, p1}, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;->init(Lorg/bouncycastle/asn1/x509/SubjectPublicKeyInfo;)V
+
+    return-void
+.end method
+
+.method public constructor <init>(Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;)V
+    .registers 2
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;->params:Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;
+
+    return-void
+.end method
+
+.method private init(Lorg/bouncycastle/asn1/x509/SubjectPublicKeyInfo;)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    invoke-static {p1}, Lorg/bouncycastle/pqc/crypto/util/PublicKeyFactory;->createKey(Lorg/bouncycastle/asn1/x509/SubjectPublicKeyInfo;)Lorg/bouncycastle/crypto/params/AsymmetricKeyParameter;
+
+    move-result-object p1
+
+    check-cast p1, Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;
+
+    iput-object p1, p0, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;->params:Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;
+
+    return-void
+.end method
+
+.method private readObject(Ljava/io/ObjectInputStream;)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;,
+            Ljava/lang/ClassNotFoundException;
+        }
+    .end annotation
+
+    invoke-virtual {p1}, Ljava/io/ObjectInputStream;->defaultReadObject()V
+
+    invoke-virtual {p1}, Ljava/io/ObjectInputStream;->readObject()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, [B
+
+    check-cast p1, [B
+
+    invoke-static {p1}, Lorg/bouncycastle/asn1/x509/SubjectPublicKeyInfo;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/SubjectPublicKeyInfo;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;->init(Lorg/bouncycastle/asn1/x509/SubjectPublicKeyInfo;)V
+
+    return-void
+.end method
+
+.method private writeObject(Ljava/io/ObjectOutputStream;)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    invoke-virtual {p1}, Ljava/io/ObjectOutputStream;->defaultWriteObject()V
+
+    invoke-virtual {p0}, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;->getEncoded()[B
+
+    move-result-object p0
+
+    invoke-virtual {p1, p0}, Ljava/io/ObjectOutputStream;->writeObject(Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public equals(Ljava/lang/Object;)Z
+    .registers 3
+
+    if-ne p1, p0, :cond_4
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_4
+    instance-of v0, p1, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;
+
+    if-eqz v0, :cond_1b
+
+    check-cast p1, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;
+
+    iget-object p0, p0, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;->params:Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;
+
+    invoke-virtual {p0}, Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;->getEncoded()[B
+
+    move-result-object p0
+
+    iget-object p1, p1, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;->params:Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;
+
+    invoke-virtual {p1}, Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;->getEncoded()[B
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Lorg/bouncycastle/util/Arrays;->areEqual([B[B)Z
+
+    move-result p0
+
+    return p0
+
+    :cond_1b
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public final getAlgorithm()Ljava/lang/String;
+    .registers 1
+
+    const-string p0, "NTRU"
+
+    return-object p0
+.end method
+
+.method public getEncoded()[B
+    .registers 1
+
+    :try_start_0
+    iget-object p0, p0, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;->params:Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;
+
+    invoke-static {p0}, Lorg/bouncycastle/pqc/crypto/util/SubjectPublicKeyInfoFactory;->createSubjectPublicKeyInfo(Lorg/bouncycastle/crypto/params/AsymmetricKeyParameter;)Lorg/bouncycastle/asn1/x509/SubjectPublicKeyInfo;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/x509/SubjectPublicKeyInfo;->getEncoded()[B
+
+    move-result-object p0
+    :try_end_a
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_a} :catch_b
+
+    return-object p0
+
+    :catch_b
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public getFormat()Ljava/lang/String;
+    .registers 1
+
+    const-string p0, "X.509"
+
+    return-object p0
+.end method
+
+.method getKeyParams()Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;
+    .registers 1
+
+    iget-object p0, p0, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;->params:Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;
+
+    return-object p0
+.end method
+
+.method public getParameterSpec()Lorg/bouncycastle/pqc/jcajce/spec/NTRUParameterSpec;
+    .registers 1
+
+    iget-object p0, p0, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;->params:Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;
+
+    invoke-virtual {p0}, Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;->getParameters()Lorg/bouncycastle/pqc/crypto/ntru/NTRUParameters;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Lorg/bouncycastle/pqc/crypto/ntru/NTRUParameters;->getName()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lorg/bouncycastle/pqc/jcajce/spec/NTRUParameterSpec;->fromName(Ljava/lang/String;)Lorg/bouncycastle/pqc/jcajce/spec/NTRUParameterSpec;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public hashCode()I
+    .registers 1
+
+    iget-object p0, p0, Lorg/bouncycastle/pqc/jcajce/provider/ntru/BCNTRUPublicKey;->params:Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;
+
+    invoke-virtual {p0}, Lorg/bouncycastle/pqc/crypto/ntru/NTRUPublicKeyParameters;->getEncoded()[B
+
+    move-result-object p0
+
+    invoke-static {p0}, Lorg/bouncycastle/util/Arrays;->hashCode([B)I
+
+    move-result p0
+
+    return p0
+.end method

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:id="@+id/linear1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:translationY="-5dp"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp">
+        <LinearLayout
+            android:orientation="horizontal"
+            android:id="@+id/linear2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:textSize="14sp"
+                android:textColor="#000000"
+                android:id="@+id/textview1"
+                android:focusable="false"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="É necessário se conectar ao servidor para desbanir sua conta.\10use o mesmo código do desbanir contas, o mesmo que está no site.\10Logo após usar cliquem em &quot;Iniciar Jogo&quot; que sua conta voltará logo logo! :)\10Versão: V149"
+                android:layout_marginStart="3dp"/>
+        </LinearLayout>
+        <LinearLayout
+            android:orientation="horizontal"
+            android:id="@+id/linear3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <EditText
+                android:textSize="14sp"
+                android:textColor="#000000"
+                android:textColorHint="#607d8b"
+                android:id="@+id/edittext1"
+                android:focusable="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Digite o código do site"
+                android:singleLine="true"/>
+        </LinearLayout>
+        <LinearLayout
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:id="@+id/linear4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <Button
+                android:textSize="12sp"
+                android:textColor="#000000"
+                android:id="@+id/button111111111111111"
+                android:padding="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Colar Key"
+                android:layout_marginStart="3dp"/>
+            <ImageView
+                android:id="@+id/imageview1"
+                android:focusable="false"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:src="@drawable/aviso_26"
+                android:scaleType="fitCenter"
+                android:translationX="6dp"
+                android:translationY="2dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

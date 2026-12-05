@@ -1,0 +1,12 @@
+###### Class com.google.android.gms.common.util.RetainForClient (com.google.android.gms.common.util.RetainForClient)
+.class public interface abstract annotation Lcom/google/android/gms/common/util/RetainForClient;
+.super Ljava/lang/Object;
+.source "com.google.android.gms:play-services-basement@@18.0.0"
+
+# interfaces
+.implements Ljava/lang/annotation/Annotation;
+
+
+# annotations
+.annotation build Lcom/google/android/gms/common/annotation/KeepForSdk;
+.end annotation

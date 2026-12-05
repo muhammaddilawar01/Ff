@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:id="@+id/linear1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:translationY="-5dp"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp">
+        <LinearLayout
+            android:orientation="horizontal"
+            android:id="@+id/linear2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:textSize="14sp"
+                android:textColor="#000000"
+                android:id="@+id/textview1"
+                android:focusable="false"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Para desbanir sua conta na hora digite o código que você comprou com o vendedor. logo em seguida abra o jogo!\10Só abra se a mensagem aparecer &quot;SUCESSO&quot; Se não aparecer, você não comprou."/>
+        </LinearLayout>
+        <LinearLayout
+            android:orientation="horizontal"
+            android:id="@+id/linear3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <EditText
+                android:textSize="14sp"
+                android:textColor="#000000"
+                android:textColorHint="#607d8b"
+                android:id="@+id/edittext1"
+                android:focusable="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Código (Que você comprou)"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

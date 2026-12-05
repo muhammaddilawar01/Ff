@@ -1,0 +1,46 @@
+###### Class org.conscrypt.ct.SerializationException (org.conscrypt.ct.SerializationException)
+.class public Lorg/conscrypt/ct/SerializationException;
+.super Ljava/lang/Exception;
+.source "SerializationException.java"
+
+
+# static fields
+.field private static final serialVersionUID:J = -0x49cce171477fed83L
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 1
+
+    .line 25
+    invoke-direct {p0}, Ljava/lang/Exception;-><init>()V
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/String;)V
+    .registers 2
+
+    .line 29
+    invoke-direct {p0, p1}, Ljava/lang/Exception;-><init>(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+    .registers 3
+
+    .line 33
+    invoke-direct {p0, p1, p2}, Ljava/lang/Exception;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/Throwable;)V
+    .registers 2
+
+    .line 37
+    invoke-direct {p0, p1}, Ljava/lang/Exception;-><init>(Ljava/lang/Throwable;)V
+
+    return-void
+.end method

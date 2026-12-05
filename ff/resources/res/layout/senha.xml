@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:id="@+id/linear1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:translationY="-5dp"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp">
+        <LinearLayout
+            android:orientation="horizontal"
+            android:id="@+id/linear2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:textSize="14sp"
+                android:textColor="#000000"
+                android:id="@+id/textview1"
+                android:focusable="false"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Versão : V148 / 100% atualizado\10o código está na página do site, você clica em um anúncio e volta. logo em seguida desce até em baixo do site e aparecerá o código. coloque este código aqui!\10⚠️Atenção ��\10Você precisa clica em 20 anúncio e espera 10 segundos, e volta para pegar o código no site.\10↪️Se você não clicar no anúncio, não irar funcionar, estou avisando depois não digam que avisei.↩️"
+                android:layout_marginStart="3dp"/>
+        </LinearLayout>
+        <LinearLayout
+            android:orientation="horizontal"
+            android:id="@+id/linear3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <EditText
+                android:textSize="14sp"
+                android:textColor="#000000"
+                android:textColorHint="#607d8b"
+                android:id="@+id/edittext1"
+                android:focusable="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Texto (que você pegou no site)"
+                android:singleLine="true"/>
+        </LinearLayout>
+        <LinearLayout
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:id="@+id/linear4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <Button
+                android:textSize="12sp"
+                android:textColor="#000000"
+                android:id="@+id/button1"
+                android:padding="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Colar Codigo FIX"
+                android:layout_marginStart="3dp"/>
+            <ImageView
+                android:id="@+id/imageview1"
+                android:focusable="false"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:src="@drawable/aviso_37"
+                android:scaleType="fitCenter"
+                android:translationX="6dp"
+                android:translationY="2dp"/>
+            <Button
+                android:textSize="12sp"
+                android:textColor="#000000"
+                android:id="@+id/button2"
+                android:padding="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:text="PEGAR CÓDIGO"
+                android:translationX="25dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,11 @@
+###### Class org.bouncycastle.pqc.jcajce.interfaces.SnovaKey (org.bouncycastle.pqc.jcajce.interfaces.SnovaKey)
+.class public interface abstract Lorg/bouncycastle/pqc/jcajce/interfaces/SnovaKey;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Ljava/security/Key;
+
+
+# virtual methods
+.method public abstract getParameterSpec()Lorg/bouncycastle/pqc/jcajce/spec/SnovaParameterSpec;
+.end method

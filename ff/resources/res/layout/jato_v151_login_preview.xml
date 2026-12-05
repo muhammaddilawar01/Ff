@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="#090b12"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:src="@drawable/jato_h4x_icon"
+            android:scaleType="fitCenter"
+            android:contentDescription="H4X"/>
+        <TextView
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#ffffff"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="FFH4X V151"/>
+        <TextView
+            android:textSize="12sp"
+            android:textColor="#ef3b57"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="ACESSO SEGURO"
+            android:letterSpacing="0.18"/>
+        <EditText
+            android:textColor="#ffffff"
+            android:textColorHint="#a9a8b3"
+            android:id="@+id/jato_login_key"
+            android:background="@drawable/input_data_login"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="32dp"
+            android:hint="Digite sua Key"
+            android:singleLine="true"
+            android:inputType="textVisiblePassword"/>
+        <Button
+            android:textColor="#ffffff"
+            android:id="@+id/jato_login_enter"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="18dp"
+            android:text="ENTRAR"
+            android:backgroundTint="#e32645"/>
+        <TextView
+            android:textSize="12sp"
+            android:textColor="#8b8b99"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Seu acesso é verificado ao entrar"/>
+    </LinearLayout>
+</ScrollView>

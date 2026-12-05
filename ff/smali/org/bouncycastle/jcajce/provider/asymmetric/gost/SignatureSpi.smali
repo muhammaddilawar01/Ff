@@ -1,0 +1,449 @@
+###### Class org.bouncycastle.jcajce.provider.asymmetric.gost.SignatureSpi (org.bouncycastle.jcajce.provider.asymmetric.gost.SignatureSpi)
+.class public Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;
+.super Ljava/security/SignatureSpi;
+
+# interfaces
+.implements Lorg/bouncycastle/asn1/pkcs/PKCSObjectIdentifiers;
+.implements Lorg/bouncycastle/asn1/x509/X509ObjectIdentifiers;
+
+
+# instance fields
+.field private digest:Lorg/bouncycastle/crypto/Digest;
+
+.field private random:Ljava/security/SecureRandom;
+
+.field private signer:Lorg/bouncycastle/crypto/DSAExt;
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 2
+
+    invoke-direct {p0}, Ljava/security/SignatureSpi;-><init>()V
+
+    new-instance v0, Lorg/bouncycastle/crypto/digests/GOST3411Digest;
+
+    invoke-direct {v0}, Lorg/bouncycastle/crypto/digests/GOST3411Digest;-><init>()V
+
+    iput-object v0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->digest:Lorg/bouncycastle/crypto/Digest;
+
+    new-instance v0, Lorg/bouncycastle/crypto/signers/GOST3410Signer;
+
+    invoke-direct {v0}, Lorg/bouncycastle/crypto/signers/GOST3410Signer;-><init>()V
+
+    iput-object v0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->signer:Lorg/bouncycastle/crypto/DSAExt;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method protected engineGetParameter(Ljava/lang/String;)Ljava/lang/Object;
+    .registers 2
+
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    const-string p1, "engineSetParameter unsupported"
+
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method protected engineInitSign(Ljava/security/PrivateKey;)V
+    .registers 5
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/InvalidKeyException;
+        }
+    .end annotation
+
+    instance-of v0, p1, Lorg/bouncycastle/jce/interfaces/ECKey;
+
+    if-eqz v0, :cond_9
+
+    invoke-static {p1}, Lorg/bouncycastle/jcajce/provider/asymmetric/util/ECUtil;->generatePrivateKeyParameter(Ljava/security/PrivateKey;)Lorg/bouncycastle/crypto/params/AsymmetricKeyParameter;
+
+    move-result-object p1
+
+    goto :goto_d
+
+    :cond_9
+    invoke-static {p1}, Lorg/bouncycastle/jcajce/provider/asymmetric/util/GOST3410Util;->generatePrivateKeyParameter(Ljava/security/PrivateKey;)Lorg/bouncycastle/crypto/params/AsymmetricKeyParameter;
+
+    move-result-object p1
+
+    :goto_d
+    iget-object v0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->digest:Lorg/bouncycastle/crypto/Digest;
+
+    invoke-interface {v0}, Lorg/bouncycastle/crypto/Digest;->reset()V
+
+    iget-object v0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->random:Ljava/security/SecureRandom;
+
+    const/4 v1, 0x1
+
+    iget-object p0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->signer:Lorg/bouncycastle/crypto/DSAExt;
+
+    if-eqz v0, :cond_22
+
+    new-instance v2, Lorg/bouncycastle/crypto/params/ParametersWithRandom;
+
+    invoke-direct {v2, p1, v0}, Lorg/bouncycastle/crypto/params/ParametersWithRandom;-><init>(Lorg/bouncycastle/crypto/CipherParameters;Ljava/security/SecureRandom;)V
+
+    invoke-interface {p0, v1, v2}, Lorg/bouncycastle/crypto/DSAExt;->init(ZLorg/bouncycastle/crypto/CipherParameters;)V
+
+    goto :goto_25
+
+    :cond_22
+    invoke-interface {p0, v1, p1}, Lorg/bouncycastle/crypto/DSAExt;->init(ZLorg/bouncycastle/crypto/CipherParameters;)V
+
+    :goto_25
+    return-void
+.end method
+
+.method protected engineInitSign(Ljava/security/PrivateKey;Ljava/security/SecureRandom;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/InvalidKeyException;
+        }
+    .end annotation
+
+    iput-object p2, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->random:Ljava/security/SecureRandom;
+
+    invoke-virtual {p0, p1}, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->engineInitSign(Ljava/security/PrivateKey;)V
+
+    return-void
+.end method
+
+.method protected engineInitVerify(Ljava/security/PublicKey;)V
+    .registers 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/InvalidKeyException;
+        }
+    .end annotation
+
+    const-string v0, "can\'t recognise key type in DSA based signer"
+
+    instance-of v1, p1, Lorg/bouncycastle/jce/interfaces/ECPublicKey;
+
+    if-eqz v1, :cond_b
+
+    invoke-static {p1}, Lorg/bouncycastle/jcajce/provider/asymmetric/util/ECUtil;->generatePublicKeyParameter(Ljava/security/PublicKey;)Lorg/bouncycastle/crypto/params/AsymmetricKeyParameter;
+
+    move-result-object p1
+
+    goto :goto_28
+
+    :cond_b
+    instance-of v1, p1, Lorg/bouncycastle/jce/interfaces/GOST3410Key;
+
+    if-eqz v1, :cond_14
+
+    invoke-static {p1}, Lorg/bouncycastle/jcajce/provider/asymmetric/util/GOST3410Util;->generatePublicKeyParameter(Ljava/security/PublicKey;)Lorg/bouncycastle/crypto/params/AsymmetricKeyParameter;
+
+    move-result-object p1
+
+    goto :goto_28
+
+    :cond_14
+    :try_start_14
+    invoke-interface {p1}, Ljava/security/PublicKey;->getEncoded()[B
+
+    move-result-object p1
+
+    invoke-static {p1}, Lorg/bouncycastle/asn1/x509/SubjectPublicKeyInfo;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/SubjectPublicKeyInfo;
+
+    move-result-object p1
+
+    invoke-static {p1}, Lorg/bouncycastle/jce/provider/BouncyCastleProvider;->getPublicKey(Lorg/bouncycastle/asn1/x509/SubjectPublicKeyInfo;)Ljava/security/PublicKey;
+
+    move-result-object p1
+
+    instance-of v1, p1, Lorg/bouncycastle/jce/interfaces/ECPublicKey;
+
+    if-eqz v1, :cond_34
+
+    invoke-static {p1}, Lorg/bouncycastle/jcajce/provider/asymmetric/util/ECUtil;->generatePublicKeyParameter(Ljava/security/PublicKey;)Lorg/bouncycastle/crypto/params/AsymmetricKeyParameter;
+
+    move-result-object p1
+    :try_end_28
+    .catch Ljava/lang/Exception; {:try_start_14 .. :try_end_28} :catch_3a
+
+    :goto_28
+    iget-object v0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->digest:Lorg/bouncycastle/crypto/Digest;
+
+    invoke-interface {v0}, Lorg/bouncycastle/crypto/Digest;->reset()V
+
+    iget-object p0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->signer:Lorg/bouncycastle/crypto/DSAExt;
+
+    const/4 v0, 0x0
+
+    invoke-interface {p0, v0, p1}, Lorg/bouncycastle/crypto/DSAExt;->init(ZLorg/bouncycastle/crypto/CipherParameters;)V
+
+    return-void
+
+    :cond_34
+    :try_start_34
+    new-instance p0, Ljava/security/InvalidKeyException;
+
+    invoke-direct {p0, v0}, Ljava/security/InvalidKeyException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+    :try_end_3a
+    .catch Ljava/lang/Exception; {:try_start_34 .. :try_end_3a} :catch_3a
+
+    :catch_3a
+    new-instance p0, Ljava/security/InvalidKeyException;
+
+    invoke-direct {p0, v0}, Ljava/security/InvalidKeyException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method protected engineSetParameter(Ljava/lang/String;Ljava/lang/Object;)V
+    .registers 3
+
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    const-string p1, "engineSetParameter unsupported"
+
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method protected engineSetParameter(Ljava/security/spec/AlgorithmParameterSpec;)V
+    .registers 2
+
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    const-string p1, "engineSetParameter unsupported"
+
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method protected engineSign()[B
+    .registers 8
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/SignatureException;
+        }
+    .end annotation
+
+    iget-object v0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->digest:Lorg/bouncycastle/crypto/Digest;
+
+    invoke-interface {v0}, Lorg/bouncycastle/crypto/Digest;->getDigestSize()I
+
+    move-result v0
+
+    new-array v0, v0, [B
+
+    iget-object v1, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->digest:Lorg/bouncycastle/crypto/Digest;
+
+    const/4 v2, 0x0
+
+    invoke-interface {v1, v0, v2}, Lorg/bouncycastle/crypto/Digest;->doFinal([BI)I
+
+    const/16 v1, 0x40
+
+    :try_start_10
+    new-array v3, v1, [B
+
+    iget-object p0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->signer:Lorg/bouncycastle/crypto/DSAExt;
+
+    invoke-interface {p0, v0}, Lorg/bouncycastle/crypto/DSAExt;->generateSignature([B)[Ljava/math/BigInteger;
+
+    move-result-object p0
+
+    aget-object v0, p0, v2
+
+    invoke-virtual {v0}, Ljava/math/BigInteger;->toByteArray()[B
+
+    move-result-object v0
+
+    const/4 v4, 0x1
+
+    aget-object p0, p0, v4
+
+    invoke-virtual {p0}, Ljava/math/BigInteger;->toByteArray()[B
+
+    move-result-object p0
+
+    aget-byte v5, p0, v2
+
+    if-eqz v5, :cond_31
+
+    array-length v5, p0
+
+    rsub-int/lit8 v5, v5, 0x20
+
+    array-length v6, p0
+
+    invoke-static {p0, v2, v3, v5, v6}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    goto :goto_3a
+
+    :cond_31
+    array-length v5, p0
+
+    sub-int/2addr v5, v4
+
+    rsub-int/lit8 v5, v5, 0x20
+
+    array-length v6, p0
+
+    sub-int/2addr v6, v4
+
+    invoke-static {p0, v4, v3, v5, v6}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    :goto_3a
+    aget-byte p0, v0, v2
+
+    if-eqz p0, :cond_45
+
+    array-length p0, v0
+
+    sub-int/2addr v1, p0
+
+    array-length p0, v0
+
+    invoke-static {v0, v2, v3, v1, p0}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    goto :goto_4d
+
+    :cond_45
+    array-length p0, v0
+
+    sub-int/2addr p0, v4
+
+    sub-int/2addr v1, p0
+
+    array-length p0, v0
+
+    sub-int/2addr p0, v4
+
+    invoke-static {v0, v4, v3, v1, p0}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+    :try_end_4d
+    .catch Ljava/lang/Exception; {:try_start_10 .. :try_end_4d} :catch_4e
+
+    :goto_4d
+    return-object v3
+
+    :catch_4e
+    move-exception p0
+
+    new-instance v0, Ljava/security/SignatureException;
+
+    invoke-virtual {p0}, Ljava/lang/Exception;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/security/SignatureException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method protected engineUpdate(B)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/SignatureException;
+        }
+    .end annotation
+
+    iget-object p0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->digest:Lorg/bouncycastle/crypto/Digest;
+
+    invoke-interface {p0, p1}, Lorg/bouncycastle/crypto/Digest;->update(B)V
+
+    return-void
+.end method
+
+.method protected engineUpdate([BII)V
+    .registers 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/SignatureException;
+        }
+    .end annotation
+
+    iget-object p0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->digest:Lorg/bouncycastle/crypto/Digest;
+
+    invoke-interface {p0, p1, p2, p3}, Lorg/bouncycastle/crypto/Digest;->update([BII)V
+
+    return-void
+.end method
+
+.method protected engineVerify([B)Z
+    .registers 7
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/SignatureException;
+        }
+    .end annotation
+
+    iget-object v0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->digest:Lorg/bouncycastle/crypto/Digest;
+
+    invoke-interface {v0}, Lorg/bouncycastle/crypto/Digest;->getDigestSize()I
+
+    move-result v0
+
+    new-array v0, v0, [B
+
+    iget-object v1, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->digest:Lorg/bouncycastle/crypto/Digest;
+
+    const/4 v2, 0x0
+
+    invoke-interface {v1, v0, v2}, Lorg/bouncycastle/crypto/Digest;->doFinal([BI)I
+
+    const/16 v1, 0x20
+
+    :try_start_10
+    new-array v3, v1, [B
+
+    new-array v4, v1, [B
+
+    invoke-static {p1, v2, v4, v2, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    invoke-static {p1, v1, v3, v2, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    new-instance p1, Ljava/math/BigInteger;
+
+    const/4 v1, 0x1
+
+    invoke-direct {p1, v1, v3}, Ljava/math/BigInteger;-><init>(I[B)V
+
+    new-instance v3, Ljava/math/BigInteger;
+
+    invoke-direct {v3, v1, v4}, Ljava/math/BigInteger;-><init>(I[B)V
+
+    filled-new-array {p1, v3}, [Ljava/math/BigInteger;
+
+    move-result-object p1
+    :try_end_29
+    .catch Ljava/lang/Exception; {:try_start_10 .. :try_end_29} :catch_34
+
+    iget-object p0, p0, Lorg/bouncycastle/jcajce/provider/asymmetric/gost/SignatureSpi;->signer:Lorg/bouncycastle/crypto/DSAExt;
+
+    aget-object v2, p1, v2
+
+    aget-object p1, p1, v1
+
+    invoke-interface {p0, v0, v2, p1}, Lorg/bouncycastle/crypto/DSAExt;->verifySignature([BLjava/math/BigInteger;Ljava/math/BigInteger;)Z
+
+    move-result p0
+
+    return p0
+
+    :catch_34
+    new-instance p0, Ljava/security/SignatureException;
+
+    const-string p1, "error decoding signature bytes."
+
+    invoke-direct {p0, p1}, Ljava/security/SignatureException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method

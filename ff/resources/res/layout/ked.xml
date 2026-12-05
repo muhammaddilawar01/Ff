@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:id="@+id/linear1"
+        android:background="#ffffff"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp">
+        <TextView
+            android:textSize="14sp"
+            android:textColor="#000000"
+            android:id="@+id/textview1"
+            android:focusable="false"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Quantas contas irá desbanir?"
+            android:translationX="2dp"
+            android:layout_marginStart="2dp"/>
+        <CheckBox
+            android:textSize="14sp"
+            android:textColor="#000000"
+            android:id="@+id/checkbox2"
+            android:padding="8dp"
+            android:focusable="false"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1 Conta"/>
+        <CheckBox
+            android:textSize="14sp"
+            android:textColor="#000000"
+            android:id="@+id/checkbox1"
+            android:padding="8dp"
+            android:focusable="false"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2 Conta"/>
+        <CheckBox
+            android:textSize="14sp"
+            android:textColor="#000000"
+            android:id="@+id/checkbox3"
+            android:padding="8dp"
+            android:focusable="false"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="3 Conta (Máximo para Sorteios)"/>
+        <Switch
+            android:textSize="14sp"
+            android:textColor="#000000"
+            android:id="@+id/switch3"
+            android:focusable="false"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Libera acesso para outro celular"
+            android:translationX="2dp"
+            android:layout_marginStart="2dp"/>
+        <TextView
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#ff0000"
+            android:id="@+id/textview2"
+            android:focusable="false"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="--&gt; Você só poderá usar uma vez, selecione quantas contas deseja desbanir! (Não falhe)"
+            android:translationX="2dp"/>
+    </LinearLayout>
+</LinearLayout>
